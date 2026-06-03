@@ -22,7 +22,7 @@
                     @if($book->cover_image_path)
 
                         <img
-                            src="{{ asset('storage/' . $book->cover_image_path) }}"
+                            src="{{ Storage::disk('s3')->url($book->cover_image_path) }}"
                             class="img-fluid rounded shadow"
                             style="max-height: 450px;"
                         >
@@ -65,7 +65,9 @@
                         ← Back
                     </a>
 
-                    <form method="POST" action="/books/{{ $book->id }}">
+                    <form method="POST"
+                          action="/books/{{ $book->id }}"
+                          enctype="multipart/form-data">
 
                         @csrf
                         @method('PUT')
@@ -78,15 +80,13 @@
 
                             <select
                                 name="category_id"
-                                class="form-select"
-                            >
+                                class="form-select">
 
                                 @foreach($categories as $category)
 
                                     <option
                                         value="{{ $category->id }}"
-                                        {{ $book->category_id == $category->id ? 'selected' : '' }}
-                                    >
+                                        {{ $book->category_id == $category->id ? 'selected' : '' }}>
                                         {{ $category->name }}
                                     </option>
 
@@ -106,8 +106,7 @@
                                 type="text"
                                 name="title"
                                 value="{{ $book->title }}"
-                                class="form-control"
-                            >
+                                class="form-control">
 
                         </div>
 
@@ -121,8 +120,7 @@
                                 type="text"
                                 name="author"
                                 value="{{ $book->author }}"
-                                class="form-control"
-                            >
+                                class="form-control">
 
                         </div>
 
@@ -136,8 +134,7 @@
                                 type="text"
                                 name="publisher"
                                 value="{{ $book->publisher }}"
-                                class="form-control"
-                            >
+                                class="form-control">
 
                         </div>
 
@@ -151,12 +148,11 @@
                                 type="number"
                                 name="publication_year"
                                 value="{{ $book->publication_year }}"
-                                class="form-control"
-                            >
+                                class="form-control">
 
                         </div>
 
-                        <div class="mb-4">
+                        <div class="mb-3">
 
                             <label class="form-label">
                                 Description
@@ -165,15 +161,26 @@
                             <textarea
                                 name="description"
                                 rows="5"
-                                class="form-control"
-                            >{{ $book->description }}</textarea>
+                                class="form-control">{{ $book->description }}</textarea>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Replace Cover Image
+                            </label>
+
+                            <input
+                                type="file"
+                                name="cover"
+                                class="form-control">
 
                         </div>
 
                         <button
                             type="submit"
-                            class="btn btn-success"
-                        >
+                            class="btn btn-success">
                             Update Book
                         </button>
 

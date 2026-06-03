@@ -116,10 +116,13 @@
                     @if($book->cover_image_path)
 
                         <img
-    src="{{ Storage::disk('s3')->url($book->cover_image_path) }}"
-    class="card-img-top"
-    style="height:350px;object-fit:cover;"
->
+                            src="{{ Storage::disk('s3')->url($book->cover_image_path) }}"
+                            class="card-img-top"
+                            style="
+                                height: 350px;
+                                object-fit: cover;
+                            "
+                        >
 
                     @else
 

@@ -52,7 +52,7 @@ class BookController extends Controller
         if ($request->hasFile('cover')) {
 
             $path = Storage::disk('s3')->put(
-                'covers',
+                '2209020150/covers',
                 $request->file('cover')
             );
 
@@ -98,6 +98,24 @@ class BookController extends Controller
     {
         $book = Book::findOrFail($id);
 
+        $path = $book->cover_image_path;
+
+        if ($request->hasFile('cover')) {
+
+            if ($book->cover_image_path) {
+
+                Storage::disk('s3')->delete(
+                    $book->cover_image_path
+                );
+
+            }
+
+            $path = Storage::disk('s3')->put(
+                '2209020150/covers',
+                $request->file('cover')
+            );
+        }
+
         $book->update([
             'category_id' => $request->category_id,
             'title' => $request->title,
@@ -105,6 +123,7 @@ class BookController extends Controller
             'publisher' => $request->publisher,
             'publication_year' => $request->publication_year,
             'description' => $request->description,
+            'cover_image_path' => $path,
         ]);
 
         return redirect('/books');
@@ -115,7 +134,17 @@ class BookController extends Controller
      */
     public function destroy(string $id)
     {
-        Book::destroy($id);
+        $book = Book::findOrFail($id);
+
+        if ($book->cover_image_path) {
+
+            Storage::disk('s3')->delete(
+                $book->cover_image_path
+            );
+
+        }
+
+        $book->delete();
 
         return redirect('/books');
     }
