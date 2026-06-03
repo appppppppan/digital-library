@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\Book;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Models\Category;
 
@@ -49,7 +50,12 @@ class BookController extends Controller
         $path = null;
 
         if ($request->hasFile('cover')) {
-            $path = $request->file('cover')->store('covers', 'public');
+
+            $path = Storage::disk('s3')->put(
+                'covers',
+                $request->file('cover')
+            );
+
         }
 
         Book::create([
