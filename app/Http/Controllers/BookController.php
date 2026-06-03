@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Book;
 use Illuminate\Http\Request;
+use App\Models\Category;
 
 class BookController extends Controller
 {
@@ -12,13 +13,25 @@ class BookController extends Controller
     public function index()
     {
         $search = request('search');
+        $category = request('category');
+        $year = request('year');
 
         $books = Book::when($search, function ($query) use ($search) {
             $query->where('title', 'like', "%{$search}%")
                 ->orWhere('author', 'like', "%{$search}%");
-        })->paginate(5);
+        })
+            ->when($category, function ($query) use ($category) {
+                $query->where('category_id', $category);
+            })
+            ->when($year, function ($query) use ($year) {
+                $query->where('publication_year', $year);
+            })
+            ->paginate(5)
+            ->withQueryString();
 
-        return view('books.index', compact('books'));
+        $categories = Category::all();
+
+        return view('books.index', compact('books', 'categories'));
     }
 
     /**

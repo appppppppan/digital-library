@@ -3,11 +3,25 @@
 <a href="/books/create">Add Book</a>
 
 <form method="GET" action="/books">
-    <input type="text" name="search" placeholder="Search title or author">
+
+    <input type="text" name="search" value="{{ request('search') }}" placeholder="Search">
+
+    <select name="category">
+        <option value="">All Categories</option>
+
+        @foreach($categories as $category)
+            <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
+                {{ $category->name }}
+            </option>
+        @endforeach
+    </select>
+
+    <input type="number" name="year" value="{{ request('year') }}" placeholder="Year">
 
     <button type="submit">
-        Search
+        Filter
     </button>
+
 </form>
 
 <br>
