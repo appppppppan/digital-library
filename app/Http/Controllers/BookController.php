@@ -39,22 +39,27 @@ class BookController extends Controller
      */
     public function create()
     {
-        return view('books.create');
+        $categories = Category::all();
+
+        return view('books.create', compact('categories'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
+        $path = null;
+
+        if ($request->hasFile('cover')) {
+            $path = $request->file('cover')->store('covers', 'public');
+        }
+
         Book::create([
-            'category_id' => 1,
+            'category_id' => $request->category_id,
             'title' => $request->title,
             'author' => $request->author,
             'publisher' => $request->publisher,
             'publication_year' => $request->publication_year,
-            'description' => '',
-            'cover_image_path' => 'covers/default.jpg'
+            'description' => $request->description,
+            'cover_image_path' => $path,
         ]);
 
         return redirect('/books');

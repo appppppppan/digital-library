@@ -1,21 +1,82 @@
-<h1>Create Book</h1>
+<!DOCTYPE html>
+<html>
 
-<form method="POST" action="/books">
-    @csrf
+<head>
+    <title>Create Book</title>
+</head>
 
-    <input type="text" name="title" placeholder="Title">
+<body>
+
+    <h1>Create Book</h1>
+
+    <a href="/books">Back</a>
+
     <br><br>
 
-    <input type="text" name="author" placeholder="Author">
-    <br><br>
+    <form method="POST" action="/books" enctype="multipart/form-data">
+        @csrf
 
-    <input type="text" name="publisher" placeholder="Publisher">
-    <br><br>
+        <label>Category</label>
+        <br>
 
-    <input type="number" name="publication_year" placeholder="Year">
-    <br><br>
+        <select name="category_id">
+            @foreach($categories as $category)
+                <option value="{{ $category->id }}">
+                    {{ $category->name }}
+                </option>
+            @endforeach
+        </select>
 
-    <button type="submit">
-        Save
-    </button>
-</form>
+        <br><br>
+
+        <label>Title</label>
+        <br>
+
+        <input type="text" name="title" required>
+
+        <br><br>
+
+        <label>Author</label>
+        <br>
+
+        <input type="text" name="author" required>
+
+        <br><br>
+
+        <label>Publisher</label>
+        <br>
+
+        <input type="text" name="publisher" required>
+
+        <br><br>
+
+        <label>Publication Year</label>
+        <br>
+
+        <input type="number" name="publication_year" required>
+
+        <br><br>
+
+        <label>Description</label>
+        <br>
+
+        <textarea name="description"></textarea>
+
+        <br><br>
+
+        <label>Cover</label>
+        <br>
+
+        <input type="file" name="cover">
+
+        <br><br>
+
+        <button type="submit">
+            Save Book
+        </button>
+
+    </form>
+
+</body>
+
+</html>
