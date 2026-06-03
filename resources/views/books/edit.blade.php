@@ -1,30 +1,80 @@
-<h1>Edit Book</h1>
+<!DOCTYPE html>
+<html>
 
-<form method="POST" action="/books/{{ $book->id }}">
-    @csrf
-    @method('PUT')
+<head>
+    <title>Edit Book</title>
+</head>
 
-    <input type="text" name="title" value="{{ $book->title }}" placeholder="Title">
+<body>
 
-    <br><br>
+    <h1>Edit Book</h1>
 
-    <input type="text" name="author" value="{{ $book->author }}" placeholder="Author">
-
-    <br><br>
-
-    <input type="text" name="publisher" value="{{ $book->publisher }}" placeholder="Publisher">
+    <a href="/books">Back</a>
 
     <br><br>
 
-    <input type="number" name="publication_year" value="{{ $book->publication_year }}" placeholder="Year">
+    <form method="POST" action="/books/{{ $book->id }}">
+        @csrf
+        @method('PUT')
 
-    <br><br>
+        <label>Category</label>
+        <br>
 
-    <textarea name="description">{{ $book->description }}</textarea>
+        <select name="category_id">
 
-    <br><br>
+            @foreach($categories as $category)
 
-    <button type="submit">
-        Update
-    </button>
-</form>
+                <option value="{{ $category->id }}" {{ $book->category_id == $category->id ? 'selected' : '' }}>
+                    {{ $category->name }}
+                </option>
+
+            @endforeach
+
+        </select>
+
+        <br><br>
+
+        <label>Title</label>
+        <br>
+
+        <input type="text" name="title" value="{{ $book->title }}">
+
+        <br><br>
+
+        <label>Author</label>
+        <br>
+
+        <input type="text" name="author" value="{{ $book->author }}">
+
+        <br><br>
+
+        <label>Publisher</label>
+        <br>
+
+        <input type="text" name="publisher" value="{{ $book->publisher }}">
+
+        <br><br>
+
+        <label>Publication Year</label>
+        <br>
+
+        <input type="number" name="publication_year" value="{{ $book->publication_year }}">
+
+        <br><br>
+
+        <label>Description</label>
+        <br>
+
+        <textarea name="description">{{ $book->description }}</textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Update Book
+        </button>
+
+    </form>
+
+</body>
+
+</html>

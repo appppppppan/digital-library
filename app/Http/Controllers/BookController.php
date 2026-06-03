@@ -80,7 +80,9 @@ class BookController extends Controller
     {
         $book = Book::findOrFail($id);
 
-        return view('books.edit', compact('book'));
+        $categories = Category::all();
+
+        return view('books.edit', compact('book', 'categories'));
     }
 
     /**
@@ -91,6 +93,7 @@ class BookController extends Controller
         $book = Book::findOrFail($id);
 
         $book->update([
+            'category_id' => $request->category_id,
             'title' => $request->title,
             'author' => $request->author,
             'publisher' => $request->publisher,
