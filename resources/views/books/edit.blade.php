@@ -3,77 +3,191 @@
 
 <head>
     <title>Edit Book</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="bg-light">
 
-    <h1>Edit Book</h1>
+<div class="container py-5">
 
-    <a href="/books">Back</a>
+    <div class="row">
 
-    <br><br>
+        <div class="col-md-4">
 
-    <form method="POST" action="/books/{{ $book->id }}">
-        @csrf
-        @method('PUT')
+            <div class="card shadow">
 
-        <label>Category</label>
-        <br>
+                <div class="card-body text-center">
 
-        <select name="category_id">
+                    @if($book->cover_image_path)
 
-            @foreach($categories as $category)
+                        <img
+                            src="{{ asset('storage/' . $book->cover_image_path) }}"
+                            class="img-fluid rounded shadow"
+                            style="max-height: 450px;"
+                        >
 
-                <option value="{{ $category->id }}" {{ $book->category_id == $category->id ? 'selected' : '' }}>
-                    {{ $category->name }}
-                </option>
+                    @else
 
-            @endforeach
+                        <div class="p-5 bg-secondary text-white rounded">
+                            No Cover
+                        </div>
 
-        </select>
+                    @endif
 
-        <br><br>
+                    <h4 class="mt-3">
+                        {{ $book->title }}
+                    </h4>
 
-        <label>Title</label>
-        <br>
+                    <p class="text-muted">
+                        {{ $book->author }}
+                    </p>
 
-        <input type="text" name="title" value="{{ $book->title }}">
+                </div>
 
-        <br><br>
+            </div>
 
-        <label>Author</label>
-        <br>
+        </div>
 
-        <input type="text" name="author" value="{{ $book->author }}">
+        <div class="col-md-8">
 
-        <br><br>
+            <div class="card shadow">
 
-        <label>Publisher</label>
-        <br>
+                <div class="card-header">
+                    <h3 class="mb-0">
+                        ✏️ Edit Book
+                    </h3>
+                </div>
 
-        <input type="text" name="publisher" value="{{ $book->publisher }}">
+                <div class="card-body">
 
-        <br><br>
+                    <a href="/books" class="btn btn-secondary mb-3">
+                        ← Back
+                    </a>
 
-        <label>Publication Year</label>
-        <br>
+                    <form method="POST" action="/books/{{ $book->id }}">
 
-        <input type="number" name="publication_year" value="{{ $book->publication_year }}">
+                        @csrf
+                        @method('PUT')
 
-        <br><br>
+                        <div class="mb-3">
 
-        <label>Description</label>
-        <br>
+                            <label class="form-label">
+                                Category
+                            </label>
 
-        <textarea name="description">{{ $book->description }}</textarea>
+                            <select
+                                name="category_id"
+                                class="form-select"
+                            >
 
-        <br><br>
+                                @foreach($categories as $category)
 
-        <button type="submit">
-            Update Book
-        </button>
+                                    <option
+                                        value="{{ $category->id }}"
+                                        {{ $book->category_id == $category->id ? 'selected' : '' }}
+                                    >
+                                        {{ $category->name }}
+                                    </option>
 
-    </form>
+                                @endforeach
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Title
+                            </label>
+
+                            <input
+                                type="text"
+                                name="title"
+                                value="{{ $book->title }}"
+                                class="form-control"
+                            >
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Author
+                            </label>
+
+                            <input
+                                type="text"
+                                name="author"
+                                value="{{ $book->author }}"
+                                class="form-control"
+                            >
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Publisher
+                            </label>
+
+                            <input
+                                type="text"
+                                name="publisher"
+                                value="{{ $book->publisher }}"
+                                class="form-control"
+                            >
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Publication Year
+                            </label>
+
+                            <input
+                                type="number"
+                                name="publication_year"
+                                value="{{ $book->publication_year }}"
+                                class="form-control"
+                            >
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Description
+                            </label>
+
+                            <textarea
+                                name="description"
+                                rows="5"
+                                class="form-control"
+                            >{{ $book->description }}</textarea>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-success"
+                        >
+                            Update Book
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 

@@ -3,79 +3,93 @@
 
 <head>
     <title>Create Book</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="bg-light">
 
-    <h1>Create Book</h1>
+    <div class="container mt-5">
 
-    <a href="/books">Back</a>
+        <div class="card shadow">
 
-    <br><br>
+            <div class="card-header">
+                <h3 class="mb-0">📚 Create New Book</h3>
+            </div>
 
-    <form method="POST" action="/books" enctype="multipart/form-data">
-        @csrf
+            <div class="card-body">
 
-        <label>Category</label>
-        <br>
+                <a href="/books" class="btn btn-secondary mb-3">
+                    ← Back
+                </a>
 
-        <select name="category_id">
-            @foreach($categories as $category)
-                <option value="{{ $category->id }}">
-                    {{ $category->name }}
-                </option>
-            @endforeach
-        </select>
+                <form method="POST" action="/books" enctype="multipart/form-data">
 
-        <br><br>
+                    @csrf
 
-        <label>Title</label>
-        <br>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
 
-        <input type="text" name="title" required>
+                        <select name="category_id" class="form-select">
 
-        <br><br>
+                            @foreach($categories as $category)
 
-        <label>Author</label>
-        <br>
+                                <option value="{{ $category->id }}">
+                                    {{ $category->name }}
+                                </option>
 
-        <input type="text" name="author" required>
+                            @endforeach
 
-        <br><br>
+                        </select>
+                    </div>
 
-        <label>Publisher</label>
-        <br>
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
 
-        <input type="text" name="publisher" required>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
 
-        <br><br>
+                    <div class="mb-3">
+                        <label class="form-label">Author</label>
 
-        <label>Publication Year</label>
-        <br>
+                        <input type="text" name="author" class="form-control" required>
+                    </div>
 
-        <input type="number" name="publication_year" required>
+                    <div class="mb-3">
+                        <label class="form-label">Publisher</label>
 
-        <br><br>
+                        <input type="text" name="publisher" class="form-control" required>
+                    </div>
 
-        <label>Description</label>
-        <br>
+                    <div class="mb-3">
+                        <label class="form-label">Publication Year</label>
 
-        <textarea name="description"></textarea>
+                        <input type="number" name="publication_year" class="form-control" required>
+                    </div>
 
-        <br><br>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
 
-        <label>Cover</label>
-        <br>
+                        <textarea name="description" rows="4" class="form-control"></textarea>
+                    </div>
 
-        <input type="file" name="cover">
+                    <div class="mb-4">
+                        <label class="form-label">Cover Image</label>
 
-        <br><br>
+                        <input type="file" name="cover" class="form-control">
+                    </div>
 
-        <button type="submit">
-            Save Book
-        </button>
+                    <button type="submit" class="btn btn-primary">
+                        Save Book
+                    </button>
 
-    </form>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </body>
 
